@@ -2,7 +2,7 @@
 #include "Snake.hpp"
 
 Adafruit_SSD1306 display(SW, SH, &Wire, -1);
-Snake snake(true);
+Snake snake;
 
 void setup() {
     Serial.begin(115200);
@@ -13,6 +13,8 @@ void setup() {
         Serial.println(F("SSD1306 allocation failed"));
         for(;;) delay(500);
     }
+
+    snake.start(Snake::SCREENSAVER);
 }
 
 void loop() {
