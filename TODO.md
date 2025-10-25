@@ -3,3 +3,5 @@
 * * showing countdown before game start
 
 * add self-collision check
+
+* New snake parts are initially drawn at [0,0]
