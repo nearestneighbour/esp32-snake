@@ -3,20 +3,21 @@
 
 struct Controller {
     const char pause_button;
-    enum DIR { UP, DOWN, LEFT, RIGHT };
+    enum Direction { UP = 0, DOWN = 1, LEFT = 2, RIGHT = 3 };
 
     Controller(char);
     virtual void update() = 0;
-    virtual DIR get_direction();
+    virtual Direction get_direction();
     virtual bool pause_button_pressed();
+
+protected:
+    Direction DIR;
+    bool pb_pressed = false;
 };
 
 struct Keyboard : public Controller {
     Keyboard();
-
     void update() override;
-    DIR get_direction() override;
-    bool pause_button_pressed() override;
 };
 
 #endif

@@ -1,19 +1,23 @@
+#include "Arduino.h"
+
 #include "Controller.hpp"
 
 Controller::Controller(char pb) : pause_button(pb) {}
 
+Controller::Direction Controller::get_direction() {
+    return DIR;
+}
+
+bool Controller::pause_button_pressed() {
+    return pb_pressed ? (pb_pressed = false, true) : false;
+}
+
 Keyboard::Keyboard() : Controller('X') {}
 
 void Keyboard::update() {
-    // check serial input
     // alternatively: function caller provides serial input?
-    return;
-}
-
-Keyboard::DIR Keyboard::get_direction() {
-    return UP;
-}
-
-bool Keyboard::pause_button_pressed() {
-    return false;
+    int rcv = Serial.read();
+    if (rcv < 0) return;
+    if (rcv < 4) { DIR = static_cast<Direction>(rcv); return; }
+    pb_pressed = (rcv == 5);
 }
